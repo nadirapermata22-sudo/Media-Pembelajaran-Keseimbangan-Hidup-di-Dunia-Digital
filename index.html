@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keseimbangan Hidup di Dunia Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+            margin-top: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #FFD700;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .slide {
+            display: none;
+            padding: 40px;
+            min-height: 500px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .active-slide {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h2 {
+            color: #4A00E0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8E2DE2;
+            font-size: 2rem;
+        }
+        
+        h3 {
+            color: #8E2DE2;
+            margin: 20px 0 10px;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .card {
+            background-color: #f8f9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #4A00E0;
+        }
+        
+        .highlight {
+            background-color: #e6f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #26d0ce;
+        }
+        
+        .quiz-option {
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f0f5ff;
+            border-color: #4A00E0;
+        }
+        
+        .correct {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+        }
+        
+        .incorrect {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+        }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f0f5ff;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .game-area {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .game-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .game-tab {
+            padding: 10px 25px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .game-tab.active {
+            color: #4A00E0;
+            border-bottom: 3px solid #4A00E0;
+        }
+        
+        .game-content {
+            display: none;
+        }
+        
+        .game-content.active {
+            display: block;
+        }
+        
+        .word-guess-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .hint-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hint-box p {
+            margin-bottom: 10px;
+        }
+        
+        .hint-box h4 {
+            color: #4A00E0;
+            margin-bottom: 15px;
+        }
+        
+        .word-display {
+            font-size: 2.5rem;
+            letter-spacing: 10px;
+            margin: 30px 0;
+            font-weight: bold;
+            color: #4A00E0;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .word-hint {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .key {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(to bottom, #f8f9ff, #e9ecef);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .key:hover {
+            background: linear-gradient(to bottom, #e9ecef, #dee2e6);
+            transform: translateY(-2px);
+        }
+        
+        .key.used {
+            background: #6c757d;
+            color: white;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .key.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        
+        .key.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+        
+        .game-controls {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .game-btn {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .image-guess-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .image-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pixelated-image {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .pixel-grid {
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(15, 1fr);
+            width: 100%;
+            height: 100%;
+        }
+        
+        .pixel {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .reveal-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .reveal-btn {
+            background: linear-gradient(to right, #26d0ce, #1a2980);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .reveal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slider-container {
+            width: 200px;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #4A00E0;
+            cursor: pointer;
+        }
+        
+        .answer-input {
+            width: 80%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #4A00E0;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4A00E0;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background-color: #f8f9ff;
+            border-top: 2px solid #ddd;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: linear-gradient(to right, #3a00c0, #7e1dc2);
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .indicator.active {
+            background-color: #4A00E0;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #eee;
+            margin-top: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #26d0ce, #4A00E0);
+            width: 14.28%;
+            transition: width 0.5s;
+        }
+        
+        .task-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin: 15px 0;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #26d0ce, #4A00E0);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .slide {
+                padding: 25px;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            .game-tabs {
+                flex-direction: column;
+            }
+            
+            .pixelated-image {
+                width: 250px;
+                height: 150px;
+            }
+            
+            .key {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            .word-display {
+                font-size: 2rem;
+                letter-spacing: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-balance-scale icon"></i>Keseimbangan Hidup di Dunia Digital</h1>
+            <p>Presentasi Interaktif tentang Ruang Publik Virtual dan Keseimbangan Kehidupan</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <!-- Slide 1: Tujuan Pembelajaran -->
+        <div class="slide active-slide" id="slide1">
+            <h2><i class="fas fa-bullseye icon"></i>Tujuan Pembelajaran</h2>
+            <div class="card">
+                <p>Setelah mempelajari materi ini, peserta diharapkan mampu:</p>
+                <ul>
+                    <li>Memahami konsep ruang publik virtual dan dampaknya dalam kehidupan sehari-hari</li>
+                    <li>Menganalisis pentingnya keseimbangan antara dunia virtual dan nyata</li>
+                    <li>Menerapkan strategi untuk memilah informasi privat dan publik di ruang digital</li>
+                    <li>Mengembangkan kesadaran tentang batasan penggunaan media digital</li>
+                    <li>Menerapkan prinsip keseimbangan digital dalam kehidupan sehari-hari</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h3><i class="fas fa-lightbulb icon"></i>Mengapa Materi Ini Penting?</h3>
+                <p>Di era digital, kita menghabiskan banyak waktu di ruang virtual. Tanpa keseimbangan yang tepat, hal ini dapat mengganggu kesehatan mental, produktivitas, dan hubungan sosial. Materi ini akan membantu Anda menemukan keseimbangan yang sehat.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-clock icon"></i>Estimasi Waktu Belajar</h3>
+                <p>Presentasi ini dirancang untuk diselesaikan dalam 30-45 menit, termasuk mengerjakan kuis, tugas, dan game interaktif.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Materi A - Ruang Publik Virtual -->
+        <div class="slide" id="slide2">
+            <h2><i class="fas fa-globe icon"></i>A. Ruang Publik Virtual</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-question-circle icon"></i>Apa Itu Ruang Publik Virtual?</h3>
+                <p>Ruang publik virtual adalah lingkungan digital di mana individu dapat berinteraksi, berkomunikasi, dan bertukar informasi tanpa terbatas oleh jarak fisik.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-th-list icon"></i>Karakteristik Ruang Publik Virtual</h3>
+                <ul>
+                    <li><strong>Tanpa Batas Geografis:</strong> Dapat diakses dari mana saja dengan koneksi internet</li>
+                    <li><strong>Interaksi Asinkron:</strong> Komunikasi tidak harus terjadi secara bersamaan</li>
+                    <li><strong>Rekam Jejak Digital:</strong> Setiap aktivitas meninggalkan jejak yang dapat dilacak</li>
+                    <li><strong>Identitas Fleksibel:</strong> Pengguna dapat membuat identitas alternatif</li>
+                    <li><strong>Informasi Tersebar:</strong> Konten dapat menyebar dengan cepat dan luas</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-exclamation-triangle icon"></i>Dampak Positif dan Negatif</h3>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="color: #28a745;">Dampak Positif</h4>
+                        <ul>
+                            <li>Akses informasi yang luas</li>
+                            <li>Jaringan sosial yang diperluas</li>
+                            <li>Kemudahan kolaborasi</li>
+                            <li>Peluang belajar tanpa batas</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 250px;">
+                        <h4 style="color: #dc3545;">Dampak Negatif</h4>
+                        <ul>
+                            <li>Overload informasi</li>
+                            <li>Kecanduan digital</li>
+                            <li>Pelanggaran privasi</li>
+                            <li>Penyebaran misinformasi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Materi B - Keseimbangan Dunia Virtual dan Nyata -->
+        <div class="slide" id="slide3">
+            <h2><i class="fas fa-balance-scale icon"></i>B. Keseimbangan Dunia Virtual dan Nyata</h2>
+            
+            <div class="highlight">
+                <p><i class="fas fa-quote-left icon"></i>Keseimbangan digital bukan tentang menghilangkan teknologi dari hidup kita, tetapi tentang menggunakannya dengan cara yang mendukung kesejahteraan kita.<i class="fas fa-quote-right icon"></i></p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-tachometer-alt icon"></i>Tanda-tanda Ketidakseimbangan Digital</h3>
+                <ul>
+                    <li>Mengecek ponsel segera setelah bangun tidur</li>
+                    <li>Kesulitan fokus pada tugas tanpa gangguan digital</li>
+                    <li>Merasa cemas ketika tidak bisa mengakses internet</li>
+                    <li>Mengurangi waktu untuk aktivitas fisik dan sosial langsung</li>
+                    <li>Produktivitas menurun karena terlalu banyak gangguan digital</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-tools icon"></i>Strategi Mencapai Keseimbangan</h3>
+                <ol>
+                    <li><strong>Teknik Pomodoro:</strong> Bagi waktu kerja dengan istirahat teratur</li>
+                    <li><strong>Zona Bebas Gadget:</strong> Tentukan area di rumah tanpa perangkat digital</li>
+                    <li><strong>Digital Detox:</strong> Sisihkan waktu tertentu tanpa akses digital</li>
+                    <li><strong>Batasan Waktu:</strong> Gunakan aplikasi untuk membatasi waktu di media sosial</li>
+                    <li><strong>Aktivitas Pengganti:</strong> Ganti waktu layar dengan hobi nyata</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Materi C - Memilah Informasi Privat dan Publik -->
+        <div class="slide" id="slide4">
+            <h2><i class="fas fa-user-shield icon"></i>C. Memilah Informasi Privat dan Publik</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-filter icon"></i>Kategori Informasi Digital</h3>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px; background-color: #fff3cd; padding: 15px; border-radius: 8px;">
+                        <h4 style="color: #856404;">Informasi Privat</h4>
+                        <ul>
+                            <li>Data pribadi (KTP, SIM)</li>
+                            <li>Informasi keuangan</li>
+                            <li>Kesehatan pribadi</li>
+                            <li>Password & PIN</li>
+                            <li>Percakapan pribadi</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background-color: #d1ecf1; padding: 15px; border-radius: 8px;">
+                        <h4 style="color: #0c5460;">Informasi Publik</h4>
+                        <ul>
+                            <li>Berita umum</li>
+                            <li>Informasi edukasi</li>
+                            <li>Konten hiburan</li>
+                            <li>Publikasi resmi</li>
+                            <li>Informasi layanan publik</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-shield-alt icon"></i>Tips Melindungi Informasi Privat</h3>
+                <ol>
+                    <li>Gunakan password yang kuat dan unik untuk setiap akun</li>
+                    <li>Aktifkan autentikasi dua faktor (2FA)</li>
+                    <li>Periksa pengaturan privasi di media sosial secara berkala</li>
+                    <li>Hindari membagikan informasi lokasi secara real-time</li>
+                    <li>Waspada terhadap phishing dan scam digital</li>
+                    <li>Gunakan VPN ketika mengakses wifi publik</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-check-circle icon"></i>Checklist Sebelum Membagikan Informasi</h3>
+                <ul>
+                    <li>Apakah informasi ini sensitif?</li>
+                    <li>Siapa yang dapat melihat informasi ini?</li>
+                    <li>Apakah ada konsekuensi jangka panjang?</li>
+                    <li>Dapatkah informasi ini disalahgunakan?</li>
+                    <li>Apakah saya merasa nyaman jika informasi ini menjadi publik?</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Kuis Pilihan Ganda -->
+        <div class="slide" id="slide5">
+            <h2><i class="fas fa-question-circle icon"></i>Kuis: Uji Pemahaman Anda</h2>
+            <p>Jawablah 5 pertanyaan berikut untuk menguji pemahaman Anda tentang keseimbangan hidup di dunia digital.</p>
+            
+            <div id="quiz-container">
+                <div class="quiz-question">
+                    <h3>1. Apa yang dimaksud dengan ruang publik virtual?</h3>
+                    <div class="quiz-option" data-correct="true">Lingkungan digital untuk interaksi dan pertukaran informasi tanpa batas geografis</div>
+                    <div class="quiz-option" data-correct="false">Tempat fisik yang dilengkapi teknologi canggih</div>
+                    <div class="quiz-option" data-correct="false">Aplikasi khusus untuk rapat online</div>
+                    <div class="quiz-option" data-correct="false">Media sosial pribadi yang diakses di rumah</div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>2. Manakah yang BUKAN tanda ketidakseimbangan digital?</h3>
+                    <div class="quiz-option" data-correct="false">Mengecek ponsel segera setelah bangun tidur</div>
+                    <div class="quiz-option" data-correct="true">Menggunakan teknologi untuk meningkatkan produktivitas</div>
+                    <div class="quiz-option" data-correct="false">Merasa cemas ketika tidak bisa mengakses internet</div>
+                    <div class="quiz-option" data-correct="false">Mengurangi waktu untuk aktivitas fisik</div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>3. Manakah contoh informasi yang sebaiknya tetap privat?</h3>
+                    <div class="quiz-option" data-correct="false">Berita tentang perkembangan teknologi</div>
+                    <div class="quiz-option" data-correct="false">Jadwal konser musik publik</div>
+                    <div class="quiz-option" data-correct="true">Nomor kartu kredit dan PIN</div>
+                    <div class="quiz-option" data-correct="false">Informasi cuaca hari ini</div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>4. Apa manfaat dari "zona bebas gadget"?</h3>
+                    <div class="quiz-option" data-correct="false">Menghemat baterai ponsel</div>
+                    <div class="quiz-option" data-correct="true">Meningkatkan kualitas interaksi sosial langsung</div>
+                    <div class="quiz-option" data-correct="false">Mencegah ponsel dari overheating</div>
+                    <div class="quiz-option" data-correct="false">Mengurangi biaya langganan internet</div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>5. Manakah strategi yang efektif untuk melindungi informasi privat?</h3>
+                    <div class="quiz-option" data-correct="false">Menggunakan password yang sama untuk semua akun</div>
+                    <div class="quiz-option" data-correct="true">Mengaktifkan autentikasi dua faktor (2FA)</div>
+                    <div class="quiz-option" data-correct="false">Membagikan password dengan keluarga dekat</div>
+                    <div class="quiz-option" data-correct="false">Menyimpan semua password di notes ponsel</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="game-btn" id="submit-quiz"><i class="fas fa-paper-plane icon"></i>Submit Jawaban</button>
+                <div id="quiz-result" class="result-message"></div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Tugas -->
+        <div class="slide" id="slide6">
+            <h2><i class="fas fa-tasks icon"></i>Tugas: Rencana Keseimbangan Digital</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-clipboard-list icon"></i>Instruksi Tugas</h3>
+                <p>Buatlah rencana pribadi untuk meningkatkan keseimbangan digital dalam kehidupan Anda. Gunakan panduan berikut:</p>
+                <ol>
+                    <li>Identifikasi area kehidupan yang paling terpengaruh oleh ketidakseimbangan digital</li>
+                    <li>Tetapkan 3-5 tujuan spesifik untuk minggu depan</li>
+                    <li>Rencanakan strategi konkret untuk mencapai tujuan tersebut</li>
+                    <li>Tentukan cara untuk mengukur keberhasilan</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-edit icon"></i>Format Tugas</h3>
+                <p>Tulis rencana Anda dalam format berikut:</p>
+                <ul>
+                    <li><strong>Analisis Diri:</strong> Jelaskan area mana dari hidup Anda yang paling membutuhkan keseimbangan digital</li>
+                    <li><strong>Tujuan Mingguan:</strong> Sebutkan 3-5 tujuan spesifik yang dapat dicapai dalam 7 hari</li>
+                    <li><strong>Strategi Pelaksanaan:</strong> Rincian langkah-langkah konkret untuk setiap tujuan</li>
+                    <li><strong>Indikator Keberhasilan:</strong> Bagaimana Anda akan mengetahui bahwa rencana berhasil?</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-keyboard icon"></i>Submit Tugas Anda</h3>
+                <textarea class="task-input" id="task-input" placeholder="Tulis rencana keseimbangan digital Anda di sini..."></textarea>
+                <div style="text-align: center;">
+                    <button class="submit-btn" id="submit-task"><i class="fas fa-upload icon"></i>Submit Tugas</button>
+                </div>
+                <div id="task-result" class="result-message"></div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Game Interaktif -->
+        <div class="slide" id="slide7">
+            <h2><i class="fas fa-gamepad icon"></i>Game Interaktif: Tebak Kata & Gambar</h2>
+            <p>Uji pemahaman Anda dengan dua game interaktif yang menyenangkan!</p>
+            
+            <div class="game-container">
+                <div class="game-tabs">
+                    <button class="game-tab active" data-game="word">Tebak Kata</button>
+                    <button class="game-tab" data-game="image">Tebak Gambar</button>
+                </div>
+                
+                <div class="game-area">
+                    <!-- Tebak Kata Game -->
+                    <div class="game-content active" id="word-game">
+                        <div class="word-guess-container">
+                            <div class="hint-box">
+                                <h4><i class="fas fa-lightbulb icon"></i>Petunjuk</h4>
+                                <p>Tebak kata yang berkaitan dengan materi keseimbangan hidup di dunia digital. Setiap kata memiliki 6-10 huruf.</p>
+                                <p>Gunakan keyboard di bawah untuk menebak huruf. Anda memiliki 6 kesempatan salah.</p>
+                            </div>
+                            
+                            <div class="game-stats">
+                                <div class="stat">
+                                    <div class="stat-value" id="word-score">0</div>
+                                    <div class="stat-label">Skor</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="remaining-guesses">6</div>
+                                    <div class="stat-label">Kesempatan</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="words-guessed">0</div>
+                                    <div class="stat-label">Tebakan Benar</div>
+                                </div>
+                            </div>
+                            
+                            <div class="word-display" id="word-display"></div>
+                            <div class="word-hint" id="word-hint"></div>
+                            
+                            <div class="keyboard" id="keyboard">
+                                <!-- Keyboard akan diisi oleh JavaScript -->
+                            </div>
+                            
+                            <div class="game-controls">
+                                <button class="game-btn" id="hint-btn"><i class="fas fa-lightbulb icon"></i>Petunjuk Baru</button>
+                                <button class="game-btn" id="new-word-btn"><i class="fas fa-sync icon"></i>Kata Baru</button>
+                                <button class="game-btn" id="solve-btn"><i class="fas fa-eye icon"></i>Tampilkan Jawaban</button>
+                            </div>
+                            
+                            <div id="word-result" class="result-message"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tebak Gambar Game -->
+                    <div class="game-content" id="image-game">
+                        <div class="image-guess-container">
+                            <div class="hint-box">
+                                <h4><i class="fas fa-image icon"></i>Petunjuk</h4>
+                                <p>Tebak gambar yang berkaitan dengan materi keseimbangan hidup di dunia digital. Gambar akan terlihat kabur dan semakin jelas saat Anda menggeser slider.</p>
+                            </div>
+                            
+                            <div class="game-stats">
+                                <div class="stat">
+                                    <div class="stat-value" id="image-score">0</div>
+                                    <div class="stat-label">Skor</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="images-guessed">0</div>
+                                    <div class="stat-label">Tebakan Benar</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="current-level">1</div>
+                                    <div class="stat-label">Level</div>
+                                </div>
+                            </div>
+                            
+                            <div class="image-box">
+                                <div class="pixelated-image" id="pixelated-image">
+                                    <div class="pixel-grid" id="pixel-grid"></div>
+                                </div>
+                                
+                                <div class="reveal-controls">
+                                    <button class="reveal-btn" id="reveal-more">Reveal More</button>
+                                    <div class="slider-container">
+                                        <input type="range" min="1" max="10" value="1" class="slider" id="reveal-slider">
+                                    </div>
+                                    <button class="reveal-btn" id="reveal-less">Reveal Less</button>
+                                </div>
+                            </div>
+                            
+                            <input type="text" class="answer-input" id="image-answer" placeholder="Masukkan tebakan gambar...">
+                            
+                            <div class="game-controls">
+                                <button class="game-btn" id="submit-image-guess"><i class="fas fa-check icon"></i>Submit Tebakan</button>
+                                <button class="game-btn" id="new-image-btn"><i class="fas fa-image icon"></i>Gambar Baru</button>
+                                <button class="game-btn" id="show-answer-btn"><i class="fas fa-eye icon"></i>Tampilkan Jawaban</button>
+                            </div>
+                            
+                            <div id="image-result" class="result-message"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Kesimpulan -->
+        <div class="slide" id="slide8">
+            <h2><i class="fas fa-flag-checkered icon"></i>Kesimpulan dan Refleksi</h2>
+            
+            <div class="card">
+                <h3><i class="fas fa-check-circle icon"></i>Poin-Poin Penting</h3>
+                <ul>
+                    <li>Ruang publik virtual telah mengubah cara kita berinteraksi, bekerja, dan belajar</li>
+                    <li>Keseimbangan antara dunia digital dan nyata penting untuk kesehatan mental dan fisik</li>
+                    <li>Pemilahan informasi privat dan publik adalah keterampilan penting di era digital</li>
+                    <li>Strategi proaktif diperlukan untuk menjaga keseimbangan digital yang sehat</li>
+                    <li>Kesadaran diri adalah langkah pertama menuju keseimbangan digital</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h3><i class="fas fa-handshake icon"></i>Komitmen untuk Perubahan</h3>
+                <p>Keseimbangan digital adalah proses berkelanjutan, bukan tujuan akhir. Mulailah dengan langkah kecil:</p>
+                <ol>
+                    <li>Tetapkan batas waktu penggunaan media sosial setiap hari</li>
+                    <li>Rencanakan setidaknya satu aktivitas tanpa gadget setiap hari</li>
+                    <li>Lakukan evaluasi mingguan tentang keseimbangan digital Anda</li>
+                    <li>Bagikan pengetahuan ini dengan orang lain untuk menciptakan lingkungan yang mendukung</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-book icon"></i>Sumber Belajar Lanjutan</h3>
+                <ul>
+                    <li><strong>Buku:</strong> "Digital Minimalism" oleh Cal Newport</li>
+                    <li><strong>Podcast:</strong> "The Digital Wellness Podcast"</li>
+                    <li><strong>Kursus Online:</strong> "Digital Wellbeing" di Coursera</li>
+                    <li><strong>Aplikasi:</strong> Forest, Freedom, Moment untuk melacak dan membatasi penggunaan digital</li>
+                </ul>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #e6f7ff; border-radius: 10px;">
+                <h3><i class="fas fa-award icon"></i>Selamat!</h3>
+                <p>Anda telah menyelesaikan presentasi interaktif tentang Keseimbangan Hidup di Dunia Digital. Teruslah berlatih dan terapkan prinsip-prinsip yang telah dipelajari!</p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn" disabled><i class="fas fa-arrow-left icon"></i>Sebelumnya</button>
+            
+            <div class="slide-indicators" id="slide-indicators">
+                <!-- Indicator dots will be generated by JavaScript -->
+            </div>
+            
+            <button class="nav-btn" id="next-btn">Selanjutnya<i class="fas fa-arrow-right icon"></i></button>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Presentasi Interaktif - Keseimbangan Hidup di Dunia Digital &copy; 2023</p>
+        <p>Didesain untuk pembelajaran mandiri tentang literasi digital dan keseimbangan hidup</p>
+    </div>
+
+    <script>
+        // Slide navigation
+        let currentSlide = 1;
+        const totalSlides = 8;
+        
+        // Initialize slide indicators
+        const indicatorsContainer = document.getElementById('slide-indicators');
+        for (let i = 1; i <= totalSlides; i++) {
+            const indicator = document.createElement('div');
+            indicator.classList.add('indicator');
+            if (i === 1) indicator.classList.add('active');
+            indicator.dataset.slide = i;
+            indicator.addEventListener('click', () => goToSlide(i));
+            indicatorsContainer.appendChild(indicator);
+        }
+        
+        // Navigation buttons
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progress = document.getElementById('progress');
+        
+        prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+        
+        // Function to navigate to a specific slide
+        function goToSlide(slideNumber) {
+            if (slideNumber < 1 || slideNumber > totalSlides) return;
+            
+            // Hide current slide
+            document.getElementById(`slide${currentSlide}`).classList.remove('active-slide');
+            document.querySelector(`.indicator[data-slide="${currentSlide}"]`).classList.remove('active');
+            
+            // Show new slide
+            document.getElementById(`slide${slideNumber}`).classList.add('active-slide');
+            document.querySelector(`.indicator[data-slide="${slideNumber}"]`).classList.add('active');
+            
+            currentSlide = slideNumber;
+            
+            // Update button states
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+            
+            // Update progress bar
+            progress.style.width = `${(currentSlide / totalSlides) * 100}%`;
+            
+            // Update next button text on last slide
+            if (currentSlide === totalSlides) {
+                nextBtn.innerHTML = 'Selesai<i class="fas fa-check icon"></i>';
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya<i class="fas fa-arrow-right icon"></i>';
+            }
+        }
+        
+        // Quiz functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const submitQuizBtn = document.getElementById('submit-quiz');
+        const quizResult = document.getElementById('quiz-result');
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selection from all options in the same question
+                const question = this.closest('.quiz-question');
+                question.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Select this option
+                this.classList.add('selected');
+            });
+        });
+        
+        submitQuizBtn.addEventListener('click', function() {
+            let score = 0;
+            let totalQuestions = 5;
+            
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                const selectedOption = question.querySelector('.quiz-option.selected');
+                
+                if (selectedOption) {
+                    if (selectedOption.dataset.correct === 'true') {
+                        score++;
+                        selectedOption.classList.add('correct');
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        // Highlight correct answer
+                        question.querySelector('.quiz-option[data-correct="true"]').classList.add('correct');
+                    }
+                }
+            });
+            
+            // Display result
+            quizResult.style.display = 'block';
+            quizResult.textContent = `Anda mendapatkan ${score} dari ${totalQuestions} soal benar!`;
+            quizResult.classList.add('success');
+            
+            // Disable further selections
+            quizOptions.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            submitQuizBtn.disabled = true;
+            submitQuizBtn.textContent = 'Kuis Telah Disubmit';
+        });
+        
+        // Task functionality
+        const submitTaskBtn = document.getElementById('submit-task');
+        const taskResult = document.getElementById('task-result');
+        
+        submitTaskBtn.addEventListener('click', function() {
+            const taskInput = document.getElementById('task-input').value;
+            
+            if (taskInput.trim().length < 50) {
+                taskResult.textContent = 'Tugas terlalu singkat. Silakan tulis setidaknya 50 karakter.';
+                taskResult.style.display = 'block';
+                taskResult.className = 'result-message error';
+            } else {
+                taskResult.textContent = 'Tugas berhasil disubmit! Terima kasih telah menyelesaikan tugas ini.';
+                taskResult.style.display = 'block';
+                taskResult.className = 'result-message success';
+                submitTaskBtn.disabled = true;
+                submitTaskBtn.textContent = 'Tugas Telah Disubmit';
+            }
+        });
+        
+        // Game Tab functionality
+        const gameTabs = document.querySelectorAll('.game-tab');
+        const gameContents = document.querySelectorAll('.game-content');
+        
+        gameTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const gameType = this.dataset.game;
+                
+                // Update active tab
+                gameTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding game
+                gameContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(`${gameType}-game`).classList.add('active');
+            });
+        });
+        
+        // Tebak Kata Game
+        const wordGameData = [
+            { word: "DIGITAL", hint: "Berkaitan dengan teknologi komputer dan internet" },
+            { word: "PRIVASI", hint: "Hak untuk menjaga informasi pribadi" },
+            { word: "VIRTUAL", hint: "Tidak nyata secara fisik, ada di dunia maya" },
+            { word: "BATASAN", hint: "Hal yang membatasi atau mengatur penggunaan sesuatu" },
+            { word: "INFORMASI", hint: "Data yang diproses menjadi pengetahuan" },
+            { word: "KESEIMBANGAN", hint: "Keadaan seimbang antara dua hal yang berbeda" },
+            { word: "JEJAK", hint: "Sesuatu yang tertinggal setelah kita melakukan aktivitas digital" },
+            { word: "DETEKSI", hint: "Proses menemukan atau mengenali sesuatu" }
+        ];
+        
+        let currentWordIndex = 0;
+        let selectedLetters = [];
+        let wrongGuesses = 0;
+        const maxWrongGuesses = 6;
+        let wordScore = 0;
+        let wordsGuessed = 0;
+        
+        const wordDisplay = document.getElementById('word-display');
+        const wordHint = document.getElementById('word-hint');
+        const keyboard = document.getElementById('keyboard');
+        const wordResult = document.getElementById('word-result');
+        const wordScoreElement = document.getElementById('word-score');
+        const remainingGuessesElement = document.getElementById('remaining-guesses');
+        const wordsGuessedElement = document.getElementById('words-guessed');
+        const hintBtn = document.getElementById('hint-btn');
+        const newWordBtn = document.getElementById('new-word-btn');
+        const solveBtn = document.getElementById('solve-btn');
+        
+        // Initialize keyboard
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (let letter of alphabet) {
+            const key = document.createElement('div');
+            key.classList.add('key');
+            key.textContent = letter;
+            key.dataset.letter = letter;
+            key.addEventListener('click', () => handleLetterClick(letter));
+            keyboard.appendChild(key);
+        }
+        
+        // Initialize first word
+        initWordGame();
+        
+        function initWordGame() {
+            currentWordIndex = Math.floor(Math.random() * wordGameData.length);
+            selectedLetters = [];
+            wrongGuesses = 0;
+            
+            const currentWord = wordGameData[currentWordIndex];
+            
+            // Update display
+            updateWordDisplay();
+            wordHint.textContent = `Petunjuk: ${currentWord.hint}`;
+            
+            // Reset keyboard
+            document.querySelectorAll('.key').forEach(key => {
+                key.classList.remove('used', 'correct', 'incorrect');
+            });
+            
+            // Reset result message
+            wordResult.style.display = 'none';
+            
+            // Update stats
+            updateWordStats();
+        }
+        
+        function updateWordDisplay() {
+            const currentWord = wordGameData[currentWordIndex].word;
+            let displayText = '';
+            
+            for (let letter of currentWord) {
+                if (selectedLetters.includes(letter)) {
+                    displayText += letter + ' ';
+                } else {
+                    displayText += '_ ';
+                }
+            }
+            
+            wordDisplay.textContent = displayText;
+            
+            // Check if word is complete
+            const wordComplete = currentWord.split('').every(letter => selectedLetters.includes(letter));
+            if (wordComplete) {
+                wordResult.textContent = `Selamat! Anda berhasil menebak kata: ${currentWord}`;
+                wordResult.style.display = 'block';
+                wordResult.className = 'result-message success';
+                wordScore += 10;
+                wordsGuessed++;
+                updateWordStats();
+            }
+        }
+        
+        function handleLetterClick(letter) {
+            const keyElement = document.querySelector(`.key[data-letter="${letter}"]`);
+            
+            // If letter already used, do nothing
+            if (keyElement.classList.contains('used')) return;
+            
+            const currentWord = wordGameData[currentWordIndex].word;
+            selectedLetters.push(letter);
+            keyElement.classList.add('used');
+            
+            if (currentWord.includes(letter)) {
+                keyElement.classList.add('correct');
+                wordScore += 2;
+            } else {
+                keyElement.classList.add('incorrect');
+                wrongGuesses++;
+                if (wrongGuesses >= maxWrongGuesses) {
+                    wordResult.textContent = `Kesempatan habis! Kata yang benar adalah: ${currentWord}`;
+                    wordResult.style.display = 'block';
+                    wordResult.className = 'result-message error';
+                }
+            }
+            
+            updateWordDisplay();
+            updateWordStats();
+        }
+        
+        function updateWordStats() {
+            wordScoreElement.textContent = wordScore;
+            remainingGuessesElement.textContent = maxWrongGuesses - wrongGuesses;
+            wordsGuessedElement.textContent = wordsGuessed;
+        }
+        
+        // Game button events
+        hintBtn.addEventListener('click', function() {
+            // Show another hint or reveal a letter
+            const currentWord = wordGameData[currentWordIndex].word;
+            const unrevealedLetters = currentWord.split('').filter(letter => !selectedLetters.includes(letter));
+            
+            if (unrevealedLetters.length > 0 && wordScore >= 5) {
+                const randomLetter = unrevealedLetters[Math.floor(Math.random() * unrevealedLetters.length)];
+                selectedLetters.push(randomLetter);
+                wordScore -= 5; // Cost for hint
+                
+                // Update keyboard
+                const keyElement = document.querySelector(`.key[data-letter="${randomLetter}"]`);
+                keyElement.classList.add('used', 'correct');
+                
+                updateWordDisplay();
+                updateWordStats();
+            }
+        });
+        
+        newWordBtn.addEventListener('click', initWordGame);
+        
+        solveBtn.addEventListener('click', function() {
+            const currentWord = wordGameData[currentWordIndex].word;
+            
+            // Reveal all letters
+            for (let letter of currentWord) {
+                if (!selectedLetters.includes(letter)) {
+                    selectedLetters.push(letter);
+                    const keyElement = document.querySelector(`.key[data-letter="${letter}"]`);
+                    keyElement.classList.add('used', 'correct');
+                }
+            }
+            
+            wordResult.textContent = `Kata yang benar adalah: ${currentWord}`;
+            wordResult.style.display = 'block';
+            wordResult.className = 'result-message';
+            
+            updateWordDisplay();
+            updateWordStats();
+        });
+        
+        // Tebak Gambar Game
+        const imageGameData = [
+            { answer: "GADGET", image: "gadget" },
+            { answer: "INTERNET", image: "internet" },
+            { answer: "PRIVACY", image: "privacy" },
+            { answer: "BALANCE", image: "balance" },
+            { answer: "SOCIAL MEDIA", image: "socialmedia" }
+        ];
+        
+        let currentImageIndex = 0;
+        let imageScore = 0;
+        let imagesGuessed = 0;
+        let pixelRevealLevel = 1;
+        const maxRevealLevel = 10;
+        
+        const pixelGrid = document.getElementById('pixel-grid');
+        const revealSlider = document.getElementById('reveal-slider');
+        const imageScoreElement = document.getElementById('image-score');
+        const imagesGuessedElement = document.getElementById('images-guessed');
+        const currentLevelElement = document.getElementById('current-level');
+        const imageAnswer = document.getElementById('image-answer');
+        const submitImageGuessBtn = document.getElementById('submit-image-guess');
+        const newImageBtn = document.getElementById('new-image-btn');
+        const showAnswerBtn = document.getElementById('show-answer-btn');
+        const revealMoreBtn = document.getElementById('reveal-more');
+        const revealLessBtn = document.getElementById('reveal-less');
+        const imageResult = document.getElementById('image-result');
+        
+        // Initialize pixel grid
+        function createPixelGrid() {
+            pixelGrid.innerHTML = '';
+            
+            // Create 20x15 grid (300 pixels)
+            for (let i = 0; i < 300; i++) {
+                const pixel = document.createElement('div');
+                pixel.classList.add('pixel');
+                pixelGrid.appendChild(pixel);
+            }
+        }
+        
+        createPixelGrid();
+        
+        // Initialize first image
+        initImageGame();
+        
+        function initImageGame() {
+            currentImageIndex = Math.floor(Math.random() * imageGameData.length);
+            pixelRevealLevel = 1;
+            
+            // Reset slider
+            revealSlider.value = 1;
+            
+            // Clear input
+            imageAnswer.value = '';
+            
+            // Reset result message
+            imageResult.style.display = 'none';
+            
+            // Update pixel grid
+            updatePixelGrid();
+            
+            // Update stats
+            updateImageStats();
+        }
+        
+        function updatePixelGrid() {
+            const pixels = document.querySelectorAll('.pixel');
+            const revealPercentage = pixelRevealLevel / maxRevealLevel;
+            
+            // Each image has a pattern
+            // For simplicity, we'll create patterns based on the answer
+            const currentAnswer = imageGameData[currentImageIndex].answer;
+            const patternSeed = currentAnswer.length * 13; // Simple seed based on answer
+            
+            pixels.forEach((pixel, index) => {
+                // Create deterministic pattern based on seed and pixel position
+                const x = index % 20;
+                const y = Math.floor(index / 20);
+                const patternValue = (x * y + patternSeed) % 100;
+                
+                // Determine if pixel should be revealed
+                if (patternValue < revealPercentage * 100) {
+                    // Color based on image type
+                    const imageType = imageGameData[currentImageIndex].image;
+                    let color;
+                    
+                    switch(imageType) {
+                        case "gadget":
+                            color = "#4A00E0";
+                            break;
+                        case "internet":
+                            color = "#26d0ce";
+                            break;
+                        case "privacy":
+                            color = "#FFD700";
+                            break;
+                        case "balance":
+                            color = "#8E2DE2";
+                            break;
+                        case "socialmedia":
+                            color = "#FF6B6B";
+                            break;
+                        default:
+                            color = "#4A00E0";
+                    }
+                    
+                    pixel.style.backgroundColor = color;
+                } else {
+                    pixel.style.backgroundColor = "#f0f0f0";
+                }
+            });
+        }
+        
+        function updateImageStats() {
+            imageScoreElement.textContent = imageScore;
+            imagesGuessedElement.textContent = imagesGuessed;
+            currentLevelElement.textContent = pixelRevealLevel;
+        }
+        
+        // Game controls
+        revealSlider.addEventListener('input', function() {
+            pixelRevealLevel = parseInt(this.value);
+            updatePixelGrid();
+            updateImageStats();
+        });
+        
+        revealMoreBtn.addEventListener('click', function() {
+            if (pixelRevealLevel < maxRevealLevel) {
+                pixelRevealLevel++;
+                revealSlider.value = pixelRevealLevel;
+                updatePixelGrid();
+                updateImageStats();
+            }
+        });
+        
+        revealLessBtn.addEventListener('click', function() {
+            if (pixelRevealLevel > 1) {
+                pixelRevealLevel--;
+                revealSlider.value = pixelRevealLevel;
+                updatePixelGrid();
+                updateImageStats();
+            }
+        });
+        
+        submitImageGuessBtn.addEventListener('click', function() {
+            const userGuess = imageAnswer.value.trim().toUpperCase();
+            const correctAnswer = imageGameData[currentImageIndex].answer.toUpperCase();
+            
+            if (userGuess === '') {
+                imageResult.textContent = 'Masukkan tebakan terlebih dahulu!';
+                imageResult.style.display = 'block';
+                imageResult.className = 'result-message error';
+                return;
+            }
+            
+            if (userGuess === correctAnswer) {
+                // Calculate score based on reveal level (less reveal = more points)
+                const pointsEarned = 100 - (pixelRevealLevel * 8);
+                imageScore += Math.max(pointsEarned, 10);
+                imagesGuessed++;
+                
+                imageResult.textContent = `Benar! Anda mendapatkan ${pointsEarned} poin. Jawaban: ${correctAnswer}`;
+                imageResult.style.display = 'block';
+                imageResult.className = 'result-message success';
+                
+                // Reveal full image
+                pixelRevealLevel = maxRevealLevel;
+                revealSlider.value = pixelRevealLevel;
+                updatePixelGrid();
+                updateImageStats();
+            } else {
+                imageResult.textContent = 'Tebakan salah. Coba lagi!';
+                imageResult.style.display = 'block';
+                imageResult.className = 'result-message error';
+            }
+        });
+        
+        newImageBtn.addEventListener('click', initImageGame);
+        
+        showAnswerBtn.addEventListener('click', function() {
+            const correctAnswer = imageGameData[currentImageIndex].answer;
+            imageResult.textContent = `Jawaban yang benar adalah: ${correctAnswer}`;
+            imageResult.style.display = 'block';
+            imageResult.className = 'result-message';
+            
+            // Reveal full image
+            pixelRevealLevel = maxRevealLevel;
+            revealSlider.value = pixelRevealLevel;
+            updatePixelGrid();
+            updateImageStats();
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' && currentSlide > 1) {
+                goToSlide(currentSlide - 1);
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides) {
+                goToSlide(currentSlide + 1);
+            }
+            
+            // Handle letter keys in word game
+            if (currentSlide === 7) {
+                const activeGame = document.querySelector('.game-content.active');
+                if (activeGame.id === 'word-game') {
+                    const key = e.key.toUpperCase();
+                    if (alphabet.includes(key)) {
+                        handleLetterClick(key);
+                    }
+                } else if (activeGame.id === 'image-game') {
+                    if (e.key === 'Enter') {
+                        submitImageGuessBtn.click();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
